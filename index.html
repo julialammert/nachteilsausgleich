@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachteilsausgleich finden</title>
+<meta name="claude:search" content="Ein Fragebogen-Werkzeug für Grundschullehrkräfte in Nordrhein-Westfalen. Die Lehrkraft beantwortet Fragen in fünf Schritten, wählt aus vorgeschlagenen Nachteilsausgleichen aus und erhält das ausgefüllte Vereinbarungsformular zum Drucken oder Kopieren. Heller, eisblauer Hintergrund mit dunkler Schrift und pinkem Akzent, aufgebaut wie ein Assistent mit Schrittleiste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e4f3f8);--soft:light-dark(#4a6470,#9fbac5);--line:light-dark(#b9d9e4,#1f4b5c);--acc:#ff2e7e;--accbg:light-dark(#ffe3ee,#4a1430);--warn:light-dark(#fff4d6,#3d3210);--warnline:light-dark(#e8b923,#8a6d12);--ok:light-dark(#e3f6ea,#0f3a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:26px}h3{font-size:18px;margin-top:1.2em}
+header{background:var(--ink);color:var(--bg);padding:28px 16px 22px}
+header p{margin:.3em 0 0;max-width:62ch;color:light-dark(#b9d9e4,#06222e)}
+.wrap{max-width:980px;margin:0 auto}
+main{padding:0 16px 64px}
+.proto{display:inline-block;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0}
+nav.steps button{flex:1 1 120px;min-height:44px;border:2px solid var(--line);background:transparent;color:var(--soft);border-radius:10px;font:500 14px Inter,sans-serif;cursor:pointer;text-align:left;padding:6px 10px}
+nav.steps button[aria-current=step]{border-color:var(--ink);color:var(--ink);background:var(--card)}
+nav.steps button.done{color:var(--ink)}
+nav.steps b{display:block;font-family:"Space Grotesk";font-size:13px;color:var(--acc)}
+section.card{background:var(--card);border-radius:16px;padding:24px clamp(16px,3vw,32px);box-shadow:0 1px 0 var(--line)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-weight:600;font-size:17px;margin-bottom:4px;padding:0}
+.help{color:var(--soft);font-size:14px;margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label,.chk{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;background:var(--card)}
+.opts label:has(input:checked),.chk:has(input:checked){border-color:var(--acc);background:var(--accbg)}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--acc);margin:0;flex:none}
+select,input[type=text],input[type=date],textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
+textarea{min-height:140px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.lvl label{display:flex;justify-content:center;align-items:center;min-height:40px;border:2px solid var(--line);border-radius:8px;font-size:13px;cursor:pointer;text-align:center;padding:2px}
+.lvl input{position:absolute;opacity:0;width:1px;height:1px}
+.lvl label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.lvl label:has(input:focus-visible){outline:3px solid var(--acc)}
+.box{border-radius:12px;padding:14px 16px;margin:0 0 14px;border-left:6px solid var(--ink);background:var(--bg)}
+.box.warn{background:var(--warn);border-color:var(--warnline)}.box.stop{background:var(--accbg);border-color:var(--acc)}.box.ok{background:var(--ok);border-color:#2e9e5b}
+.box p{margin:.2em 0}
+.m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+.m:has(input:checked){border-color:var(--acc);background:var(--accbg)}
+.m .t{font-weight:600}.m .s{font-size:13px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 8px;margin:2px 4px 0 0}
+.tag.hi{border-color:var(--acc);color:var(--acc)}
+.tag.typ{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.x{font-size:14px;color:var(--soft);padding:6px 0;border-bottom:1px dashed var(--line)}
+.bar{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:24px}
+button.b{min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px Inter,sans-serif;cursor:pointer}
+button.b.sec{background:transparent;color:var(--ink)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+.count{font-family:"Space Grotesk";font-size:15px}
+#doc{background:#fff;color:#111;border-radius:6px;padding:32px clamp(16px,4vw,48px);font:15px/1.5 Inter,sans-serif;border:1px solid var(--line)}
+#doc h2{font-size:22px;color:#111}#doc h3{font-size:15px;color:#111;margin:1.2em 0 .3em}
+#doc .blank{border-bottom:1px solid #555;min-height:28px;margin:6px 0 14px}
+#doc .fl{margin:.25em 0;padding-left:1.4em;text-indent:-1.4em}#doc .fh{font-weight:600;margin:1em 0 .3em}
+#doc .fbox{border:1px solid #bbb;min-height:56px;padding:8px 10px;margin:4px 0 10px;white-space:pre-wrap}
+#doc table.ft{border-collapse:collapse;width:100%;margin:6px 0 12px}#doc .ft td,#doc .ft th{border:1px solid #ccc;padding:8px 10px;text-align:left;vertical-align:top;height:36px}#doc .ft td.k{font-weight:600;width:38%}#doc .sig td{height:48px}#doc .sig th{width:31%}#doc .sig th:first-child{width:38%}
+#doc ul{padding-left:20px;margin:.3em 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+@media print{body{background:#fff}header,nav,.noprint,.bar{display:none!important}main{padding:0}section.card{box-shadow:none;padding:0}#doc{border:0;padding:0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="proto">Prototyp</span>
+<h1>Nachteilsausgleich finden</h1>
+<p>Für Grundschulen in NRW nach § 48a Schulgesetz. Fragen beantworten, passende Maßnahmen auswählen, das Formular der Schule ausfüllen lassen. Es werden keine Namen abgefragt und keine Daten gespeichert.</p>
+</div></header>
+<main><div class="wrap">
+<nav class="steps" id="steps" aria-label="Schritte"></nav>
+<section class="card" id="view"><p>Maßnahmentabelle wird geladen …</p></section>
+</div></main>
+<script>
+{
+const BEREICHE=[
+['lrs','Lese-Rechtschreib-Schwierigkeiten (LRS)',['fach','schulpsy','paed','spf']],
+['rechen','Rechenschwäche (Dyskalkulie)',['fach','schulpsy','paed','spf']],
+['autismus','Autismus-Spektrum',['fach']],
+['adhs','ADHS / ADS',['fach']],
+['sehen','Sehbeeinträchtigung',['fach','attest','spf']],
+['hoeren','Hörbeeinträchtigung',['fach','attest','spf']],
+['koerper','Körperlich-motorische Beeinträchtigung',['fach','attest','spf']],
+['dyspraxie','Dyspraxie (Störung der motorischen Koordination)',['fach','schulpsy','spf']],
+['sprache','Sprachbeeinträchtigung',['spf','fach','schulpsy']],
+['emsoz','Emotionale und soziale Entwicklung',['spf','fach','schulpsy']],
+['chronisch','Chronische Erkrankung (z. B. Diabetes, Epilepsie)',['fach','attest']],
+['akut','Akute Verletzung oder Erkrankung (z. B. Armbruch)',['fach','attest']],
+['zuwanderung','Neu zugewandert, Deutsch als Zweitsprache',null],
+['sonstiges','Sonstige Beeinträchtigung',['fach','attest','schulpsy','spf']]];
+const NACHWEIS=[['fach','Fachärztliche Diagnose'],['attest','Ärztliches Attest'],['schulpsy','Schulpsychologisches Gutachten'],['paed','Pädagogische Diagnose der Schule'],['spf','Sonderpädagogisches Gutachten (AO-SF)'],['keiner','Noch kein Nachweis']];
+const BARR=[['lesen','Aufgaben selbst lesen'],['schreiben','Handschrift oder Schreibtempo'],['tempo','In der vorgegebenen Zeit fertig werden'],['konzentration','Konzentration über längere Zeit'],['unruhe','Bewegungsdrang, motorische Unruhe'],['ablenkung','Ablenkung durch Geräusche oder Mitschüler'],['struktur','Mehrschrittige oder unklare Aufgaben, Wechsel, Unvorhergesehenes'],['sehen','Text und Tafel sehen'],['hoeren','Mündliche Anweisungen hören und verstehen'],['sprechen','Sich mündlich äußern'],['koerper','Körperliche Belastung, Motorik'],['deutsch','Deutsch verstehen (Sprachstand)'],['rechnen','Rechnen und Zahlverständnis'],['stress','Stress oder Angst in Prüfungssituationen']];
+const LVL=['nein','leicht','deutlich','erheblich'];
+const SIT=[['ka','Klassenarbeiten und Lernzielkontrollen'],['muendlich','Mündliche Leistungen'],['sport','Sport'],['vera','VERA 3'],['unterricht','Unterricht allgemein']];
+const KOMP=[['rechtschreiben','Rechtschreiben'],['lesen','Lesen und Textverständnis'],['texte','Texte schreiben'],['handschrift','Handschrift'],['rechnen','Rechnen (Mathematik)'],['kopfrechnen','Kopfrechnen, Rechnen auf Zeit'],['hoerverstehen','Hörverstehen (z. B. Englisch)'],['sprechen','Sprechen und Vortragen'],['wortschatz','Wortschatz, Vokabeln'],['fach','Fachinhalte (z. B. Sachunterricht)']];
+const STEPS=['Rahmen','Grundlage','Erschwernisse','Situation','Vorschläge','Formular'];
+const L=(list,k)=>(list.find(x=>x[0]===k)||[,k])[1];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const today=()=>{const d=new Date();return d.toLocaleDateString('de-DE')};
+let M=[];
+let S={step:0,klasse:'',spf:'',zieldiff:'',bereiche:{},dauer:'',lrs3m:'',lrsf:'',barr:{},sit:[],komp:[],sel:[],ns:[],pct:'',ueberpr:'',begr:null};
+const $=id=>document.getElementById(id);
+
+function parseCSV(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==';'){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  const h=rows.shift().map(x=>x.trim());
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])));
+}
+const list=s=>s?s.split(',').map(x=>x.trim()).filter(Boolean):[];
+
+function active(){return BARR.filter(b=>(S.barr[b[0]]|0)>=2).map(b=>b[0])}
+function compute(){
+  const act=active(),ber=Object.keys(S.bereiche),sug={},ex=[],gf=[];
+  for(const m of M){
+    const hit=list(m.passt_bei).filter(b=>act.includes(b));
+    if(!hit.length)continue;
+    const nur=list(m.nur_bei_bereich);
+    if(nur.length&&!nur.some(b=>ber.includes(b)))continue;
+    const blk=list(m.nicht_wenn_geprueft).filter(k=>S.komp.includes(k));
+    const typ=list(m.typisch_bei).filter(b=>ber.includes(b));
+    const o={...m,hit,typ,strong:hit.some(b=>(S.barr[b]|0)==3)};
+    if(blk.length){ex.push({...o,blk});continue}
+    if(m.grenzfall==='ja'){gf.push(o);continue}
+    (sug[m.kategorie]??=[]).push(o);
+  }
+  const by=(a,b)=>(b.typ.length>0)-(a.typ.length>0);
+  for(const k in sug)sug[k].sort(by);gf.sort(by);
+  return{sug,ex,gf};
+}
+function nsPossible(){return S.bereiche.lrs&&+S.klasse>=2&&(S.komp.includes('rechtschreiben')||S.komp.includes('lesen'))}
+function missing(){
+  return Object.entries(S.bereiche).filter(([k,n])=>{const b=BEREICHE.find(x=>x[0]===k);return b[2]&&(!n||n==='keiner'||!b[2].includes(n))}).map(([k])=>k);
+}
+function nachweisHint(k){const b=BEREICHE.find(x=>x[0]===k);return b[2]?b[2].map(n=>L(NACHWEIS,n)).join(' oder '):''}
+
+function radios(name,opts,val){return '<div class="opts">'+opts.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${val===v?'checked':''} data-f="${name}"> ${t}</label>`).join('')+'</div>'}
+function checks(name,opts,arr){return '<div class="opts">'+opts.map(([v,t])=>`<label><input type="checkbox" value="${v}" ${arr.includes(v)?'checked':''} data-arr="${name}"> ${t}</label>`).join('')+'</div>'}
+
+const V=[
+()=>`<h2>Rahmen</h2>
+<fieldset><legend>In welcher Klasse ist das Kind?</legend>${radios('klasse',[['1','Klasse 1'],['2','Klasse 2'],['3','Klasse 3'],['4','Klasse 4']],S.klasse)}</fieldset>
+<fieldset><legend>Hat das Kind einen festgestellten sonderpädagogischen Unterstützungsbedarf?</legend>${radios('spf',[['nein','Nein'],['ja','Ja'],['laeuft','AO-SF-Verfahren läuft']],S.spf)}</fieldset>
+${S.spf==='ja'?`<fieldset><legend>Wird das Kind zieldifferent unterrichtet (Lernen oder Geistige Entwicklung)?</legend>${radios('zieldiff',[['nein','Nein, zielgleich'],['ja','Ja, zieldifferent']],S.zieldiff)}</fieldset>`:''}
+${S.zieldiff==='ja'&&S.spf==='ja'?`<div class="box stop"><p><b>Hier greift kein Nachteilsausgleich.</b> Bei zieldifferentem Unterricht gelten eigene Lernziele. Maßnahmen gehören in den Förderplan nach AO-SF.</p></div>`:''}`,
+()=>`<h2>Grundlage</h2>
+<fieldset><legend>Welche Beeinträchtigung liegt vor oder wird vermutet?</legend><p class="help">Mehrfachauswahl. Für jeden Bereich fragen wir danach den Nachweis ab.</p>
+${BEREICHE.map(([k,t])=>`<label class="chk" style="margin-bottom:6px"><input type="checkbox" value="${k}" ${k in S.bereiche?'checked':''} data-ber> ${t}</label>${k in S.bereiche&&BEREICHE.find(x=>x[0]===k)[2]?`<div style="margin:0 0 12px 30px"><select data-nw="${k}" aria-label="Nachweis für ${esc(t)}"><option value="">Welcher Nachweis liegt vor?</option>${NACHWEIS.map(([v,n])=>`<option value="${v}" ${S.bereiche[k]===v?'selected':''}>${n}</option>`).join('')}</select><p class="note">Erforderlich: ${nachweisHint(k)}</p></div>`:''}`).join('')}</fieldset>
+${S.bereiche.lrs!==undefined?`<fieldset><legend>LRS: Sind die Leistungen im Lesen oder Rechtschreiben seit mindestens drei Monaten mangelhaft oder ungenügend? (Kriterium ab Klasse 3, LRS-Erlass)</legend>${radios('lrs3m',[['ja','Ja'],['nein','Nein']],S.lrs3m)}</fieldset>
+<fieldset><legend>Nimmt das Kind an einer LRS-Förderung teil?</legend>${radios('lrsf',[['ja','Ja'],['nein','Nein']],S.lrsf)}</fieldset>`:''}
+<fieldset><legend>Wie lange besteht die Beeinträchtigung voraussichtlich?</legend>${radios('dauer',[['kurz','Vorübergehend, unter 6 Monaten'],['lang','Länger als 6 Monate'],['dauer','Dauerhaft']],S.dauer)}</fieldset>
+${S.bereiche.rechen!==undefined?`<div class="box warn"><p><b>Hinweis Rechenschwäche:</b> In NRW gibt es keinen Nachteilsausgleich und keinen Notenschutz für die Rechenleistung selbst. Möglich sind Ausgleiche bei Begleitproblemen, etwa Ablenkung oder Zeitdruck, und Förderung.</p></div>`:''}
+${S.bereiche.adhs!==undefined?`<div class="box"><p><b>Hinweis ADHS:</b> NRW nennt ADHS nicht ausdrücklich. Es gilt die allgemeine Regel für medizinisch diagnostizierte Störungen, deshalb wird eine fachärztliche Diagnose erwartet.</p></div>`:''}
+${S.bereiche.zuwanderung!==undefined?`<div class="box"><p><b>Hinweis Zuwanderung:</b> Sprachliche Erschwernisse sind kein Nachteilsausgleich nach § 48a. Sie werden nach BASS 13-63 Nr. 3 bei der Leistungsbewertung angemessen berücksichtigt und im Zeugnis erläutert. Die Vorschläge zur Sprache unten sind als solche Berücksichtigung gedacht.</p></div>`:''}`,
+()=>`<h2>Erschwernisse</h2><p class="help">Was fällt dem Kind bei Leistungsnachweisen schwer? Vorschläge entstehen nur aus deutlichen und erheblichen Erschwernissen.</p>
+${BARR.map(([k,t])=>`<div class="row"><span>${t}</span><div class="lvl" role="radiogroup" aria-label="${esc(t)}">${LVL.map((l,i)=>`<label><input type="radio" name="b_${k}" value="${i}" ${(S.barr[k]|0)===i?'checked':''} data-barr="${k}">${l}</label>`).join('')}</div></div>`).join('')}`,
+()=>`<h2>Situation</h2>
+<fieldset><legend>Für welche Situationen wird der Ausgleich gesucht?</legend>${checks('sit',SIT,S.sit)}</fieldset>
+${S.sit.includes('ka')?`<fieldset><legend>Welche Kompetenzen werden in den Klassenarbeiten und Lernzielkontrollen geprüft?</legend><p class="help">Wichtig: Maßnahmen, die genau die geprüfte Kompetenz ersetzen würden, schlägt das Tool nicht vor.</p>${checks('komp',KOMP,S.komp)}</fieldset>`:''}`,
+()=>{
+  if(S.spf==='ja'&&S.zieldiff==='ja')return `<h2>Vorschläge</h2><div class="box stop"><p>Bei zieldifferentem Unterricht greift kein Nachteilsausgleich. Bitte Maßnahmen im Förderplan festhalten.</p></div>`;
+  const{sug,ex,gf}=compute(),mis=missing(),n=Object.values(sug).flat().length;
+  const card=o=>`<label class="m"><input type="checkbox" value="${esc(o.id)}" ${S.sel.includes(o.id)?'checked':''} data-arr="sel"><span><span class="t">${esc(o.massnahme)}</span><br>${o.typ.length?`<span class="tag typ">typisch bei ${esc(o.typ.map(b=>L(BEREICHE,b).replace(/ \(.*\)/,'')).join(', '))}</span>`:''}${o.hit.map(h=>`<span class="tag ${(S.barr[h]|0)==3?'hi':''}">${esc(L(BARR,h))}</span>`).join('')}${o.hinweis?`<br><span class="s">${esc(o.hinweis)}</span>`:''}</span></label>`;
+  return `<h2>Vorschläge</h2>
+${mis.length?`<div class="box warn"><p><b>Nachweis fehlt oder reicht nicht:</b> ${mis.map(k=>esc(L(BEREICHE,k))+' (erforderlich: '+nachweisHint(k)+')').join('; ')}. Die Vorschläge gelten bis dahin als vorläufig.</p></div>`:''}
+${n?`<p class="count">${n} passende Maßnahmen. Wählen Sie aus, was vereinbart werden soll. Rosa markiert sind erhebliche Erschwernisse, dunkel markiert, was für den gewählten Bereich typisch ist.</p>`:`<div class="box"><p>Keine Vorschläge. Bitte im Schritt Erschwernisse mindestens eine deutliche oder erhebliche Erschwernis angeben.</p></div>`}
+${Object.entries(sug).map(([k,a])=>`<h3>${esc(k)}</h3>${a.map(card).join('')}`).join('')}
+${nsPossible()?`<h3>Notenschutz bei LRS</h3><div class="box warn"><p>Notenschutz nach § 48a Abs. 2 kommt nur in Frage, wenn Nachteilsausgleich allein nicht reicht. Art und Umfang werden im Zeugnis vermerkt.</p></div>
+${[['ns1','Rechtschreibleistung in schriftlichen Arbeiten aller Fächer nicht bewerten'],['ns2','Rechtschreibung im Fach Deutsch zurückhaltend gewichten'],['ns3','Bei einer Rechtschreibarbeit auf die Benotung verzichten, mit ermutigender Bemerkung zum Lernstand']].map(([v,t])=>`<label class="m"><input type="checkbox" value="${v}" ${S.ns.includes(v)?'checked':''} data-arr="ns"><span class="t">${t}</span></label>`).join('')}`:''}
+${gf.length?`<h3>Grenzfälle</h3><div class="box warn"><p>Diese Maßnahmen berühren in NRW das Anforderungsniveau. Nur nach besonderer Prüfung durch die Schulleitung.</p></div>${gf.map(card).join('')}`:''}
+${ex.length?`<h3>Nicht vorgeschlagen</h3><p class="help">Diese Maßnahmen würden die geprüfte Kompetenz ersetzen.</p>${ex.map(o=>`<div class="x"><b>${esc(o.massnahme)}</b>: ${esc(o.hinweis||'ersetzt die geprüfte Kompetenz')} (geprüft: ${o.blk.map(k=>esc(L(KOMP,k))).join(', ')})</div>`).join('')}`:''}
+<p class="note" style="margin-top:18px">Ergänzend, nicht für das Formular: Förderung wie Belohnungssysteme, verantwortungsvolle Klassenaufgaben, LRS-Förderkurs oder begleitende Lerntherapie.</p>`;
+},
+()=>`<h2>Formular</h2>
+<p class="help noprint">Das Tool füllt die Vereinbarung der Schule aus: Ausgewählte Maßnahmen sind angekreuzt, alles ohne festes Kästchen steht unter 4. Namen und Unterschriften kommen nach dem Drucken per Hand dazu.</p>
+<div class="grid2 noprint"><label>Zeitzugabe in Prozent (bei 3.1)<input type="text" id="pct" value="${esc(S.pct)}" data-f="pct" inputmode="numeric"></label>
+<label>Überprüfung am (optional)<input type="text" id="ueberpr" value="${esc(S.ueberpr)}" data-f="ueberpr"></label></div>
+<label class="noprint" style="display:block;margin:12px 0">Kurzbeschreibung der Nachteile im Schulalltag (frei änderbar)<textarea id="begr" data-f="begr">${esc(S.begr??begrText())}</textarea></label>
+<div class="bar noprint" style="margin:0 0 16px"><span></span><span><button class="b sec" type="button" id="copy">Text kopieren</button> <button class="b" type="button" id="print">Drucken</button></span></div>
+<p class="note noprint" id="msg"></p>
+<div id="doc">${docHTML()}</div>`];
+
+function begrText(){
+  const a=BARR.filter(b=>(S.barr[b[0]]|0)>=2);
+  if(!a.length)return '';
+  return 'Bei Leistungsnachweisen zeigt das Kind folgende Erschwernisse: '+a.map(b=>b[1]+' ('+LVL[S.barr[b[0]]]+')').join(', ')+'. Die vereinbarten Maßnahmen sollen diese Nachteile ausgleichen, ohne die fachlichen Anforderungen zu verändern.';
+}
+function chosen(){return M.filter(m=>S.sel.includes(m.id))}
+const NS={ns1:'Rechtschreibleistung in schriftlichen Arbeiten aller Fächer nicht bewerten',ns2:'Rechtschreibung im Fach Deutsch zurückhaltend gewichten',ns3:'Bei einer Rechtschreibarbeit auf die Benotung verzichten, mit ermutigender Bemerkung zum Lernstand'};
+const FORM=[
+['3.1 Zeit',[['3.1a','Verlängerte Bearbeitungszeit bei Lernkontrollen und Arbeiten (z. B. um PCT %)'],['3.1b','Zusätzliche Pausen während Lernkontrollen und Arbeiten'],['3.1c','Aufteilung umfangreicher Aufgaben in Teilabschnitte'],['3.1d','Mehr Zeit für Zwischenschritte (z. B. Abschreiben, Heftführung)']]],
+['3.2 Aufgabenstellung und Material',[['3.2a','Aufgaben in vergrößerter Schrift / angepasstem Layout'],['3.2b','Aufgaben werden vorgelesen bzw. erläutert'],['3.2c','Aufgabenstellung mit Verständnishilfen (z. B. Piktogramme, Markierungen, Hervorhebung von Schlüsselwörtern)'],['3.2d','Reduzierte Menge pro Seite / übersichtliche Gestaltung'],['3.2e','Arbeitsblätter statt Abschreiben von der Tafel'],['3.2f','Lineatur oder Kästchengröße angepasst'],['3.2g','Material in digitaler Form']]],
+['3.3 Hilfsmittel',[['3.3a','Wörterliste / Lesehilfen (z. B. Lesezeichen, Leseschablone)'],['3.3b','Rechenhilfen / Anschauungsmaterial (z. B. Hundertertafel, Zahlenstrahl, Einmaleins-Tafel)'],['3.3c','Schreibhilfen (z. B. Stifthalter, Schreibunterlage, Schrägpult)'],['3.3d','Audio-/Vorlesetechnik / Tablet / Computer'],['3.3e','Hör- oder Sehhilfen, FM-Anlage, optische Hilfsmittel'],['3.3f','Kopfhörer / Gehörschutz zur Reizreduzierung']]],
+['3.4 Leistungsnachweise und Leistungsrückmeldung',[['3.4a','Mündliche statt schriftlicher Leistungserbringung (ganz / teilweise)'],['3.4b','Schriftliche statt mündlicher Leistungserbringung'],['3.4c','Nachfragen und Rückversicherung während der Arbeit ausdrücklich erlaubt'],['3.4d','Gesonderter Raum / ruhige Arbeitsumgebung für Lernkontrollen'],['3.4e','Ankündigung von Lernkontrollen mit angepasstem zeitlichem Vorlauf'],['3.4f','Gewichtung unterschiedlicher Leistungsformen (z. B. mündlich stärker berücksichtigt)'],['3.4g','Rechtschreib- bzw. Leseleistung wird in nicht rechtschreib-/leseorientierten Fächern nicht bewertet']]],
+['3.5 Lernumgebung und Organisation',[['3.5a','Sitzplatz (z. B. nahe der Lehrkraft, Tafel, abgewandt von Störquellen)'],['3.5b','Reizarme Arbeitsplatzgestaltung'],['3.5c','Strukturierungshilfen (z. B. Tages-/Wochenplan, Ablaufkarten, Checklisten)'],['3.5d','Feste Ansprechperson / Patenkind'],['3.5e','Bewegungspausen / Rückzugsmöglichkeit'],['3.5f','Unterstützung bei Wegen im Gebäude, Pausenaufsicht, Sportunterricht'],['3.5g','Anpassung der Hausaufgaben (Umfang, Form, Dauer)']]]];
+const GRUND=[['paed','Pädagogische Beobachtung / Förderdiagnostik der Schule'],['spf','Förderplan / Sonderpädagogische Förderung'],['arzt','Ärztliche Bescheinigung / Attest'],['gut','Gutachten (z. B. schulpsychologisch, sonderpädagogisch, kinder- und jugendpsychiatrisch)'],['eltern','Gespräch mit den Eltern / Erziehungsberechtigten']];
+const NW2G={paed:['paed'],spf:['spf','gut'],fach:['arzt'],attest:['arzt'],schulpsy:['gut']};
+const FB=[['lrs','Lesen / Rechtschreiben (LRS)'],['rechen','Rechnen (Dyskalkulie)'],['sprache','Sprache / Kommunikation'],['sehen','Sehen'],['hoeren','Hören'],['dyspraxie','Motorik / Schreiben'],['adhs','Aufmerksamkeit / Konzentration / Arbeitsorganisation'],['emsoz','Emotionale und soziale Entwicklung'],['koerper','Chronische Erkrankung / körperliche Beeinträchtigung'],['autismus','Autismus']];
+const BER2F={chronisch:'koerper'};
+const SONST={akut:'akute Verletzung oder Erkrankung',zuwanderung:'Deutsch als Zweitsprache (neu zugewandert)',sonstiges:'sonstige Beeinträchtigung'};
+const box=on=>on?'☒':'☐';
+const line=(on,t)=>`<p class="fl">${box(on)} ${t}</p>`;
+function schuljahr(){const d=new Date(),y=d.getFullYear();return d.getMonth()>=7?`${y}/${String(y+1).slice(2)}`:`${y-1}/${String(y).slice(2)}`}
+function docHTML(){
+  const ch=chosen(),ber=Object.keys(S.bereiche),codes=new Set(ch.map(m=>m.formular).filter(Boolean));
+  if(S.ns.includes('ns1'))codes.add('3.4g');
+  const grund=new Set(Object.values(S.bereiche).flatMap(n=>NW2G[n]||[]));
+  const fb=new Set(ber.map(b=>BER2F[b]||b));
+  const sonst=ber.filter(b=>SONST[b]).map(b=>SONST[b]);
+  const indiv=[...ch.filter(m=>!m.formular).map(m=>m.massnahme+(m.grenzfall==='ja'?' (Grenzfall, besondere Prüfung durch die Schulleitung)':'')),...S.ns.filter(n=>n!=='ns1').map(n=>NS[n]+' (Notenschutz nach § 48a Abs. 2)')];
+  const pct=S.pct?esc(S.pct):'______';
+  const ka=S.sit.includes('ka')||S.sit.includes('vera');
+  const tbl=rows=>`<table class="ft">${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?'':' class="k"'}>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  return `<h2>Vereinbarung von Maßnahmen zum Nachteilsausgleich</h2>
+<p><i>Vertraulich – enthält personenbezogene Daten. Aufbewahrung in der Schülerakte, Weitergabe nur an die an der Förderung beteiligten Personen.</i></p>
+<h3>1. Angaben zum Kind</h3>${tbl([['Name, Vorname',''],['Geburtsdatum',''],['Klasse / Schuljahr',S.klasse?esc(S.klasse)+' / '+schuljahr():''],['Klassenleitung',''],['Datum der Vereinbarung','']])}
+<h3>2. Grundlage und Anlass</h3>${GRUND.map(([k,t])=>line(grund.has(k),t)).join('')}${line(false,'Sonstiges: ______________________________')}
+<p><b>Betroffener Bereich:</b></p>${FB.map(([k,t])=>line(fb.has(k),t)).join('')}${line(sonst.length,'Sonstiges: '+(sonst.length?esc(sonst.join(', ')):'______________________________'))}
+<p>Kurzbeschreibung der Beeinträchtigung bzw. der Nachteile im Schulalltag:</p><div class="fbox">${esc(S.begr??begrText())}</div>
+<p><i>Hinweis: Der Nachteilsausgleich gleicht Nachteile aus, ohne die fachlichen Anforderungen zu verändern. Er gilt für die Bedingungen, unter denen Leistungen erbracht werden, nicht für deren Maßstab.</i></p>
+<h3>3. Vereinbarte Maßnahmen</h3>${FORM.map(([h,items])=>`<p class="fh">${h}</p>${items.map(([c,t])=>line(codes.has(c),esc(t).replace('PCT',pct))).join('')}`).join('')}
+<h3>4. Individuell vereinbarte Maßnahmen</h3>${indiv.map(t=>line(true,esc(t))).join('')}${line(false,'')}${line(false,'')}
+<p>Begründung der individuellen Maßnahmen:</p><div class="fbox"></div>
+<h3>5. Umsetzung in den Fächern</h3>${line(false,'Gilt für alle Fächer')}${line(false,'Gilt nur für folgende Fächer: ______________________________')}${line(ka,'Gilt auch für Klassenarbeiten / Lernstandserhebungen (z. B. VERA) – Absprache mit Schulleitung: ☐ erfolgt')}${line(false,'Gilt auch für Außerunterrichtliches (OGS, Ausflüge, Klassenfahrten)')}${line(false,'Information der Fachlehrkräfte und weiteren Beteiligten erfolgt am: ______________')}
+<h3>6. Zeugnis und Dokumentation</h3>${line(!S.ns.length,'Der Nachteilsausgleich wird im Zeugnis nicht vermerkt.')}${S.ns.length?line(true,'Der vereinbarte Notenschutz wird nach § 48a Abs. 2 SchulG NRW mit Art und Umfang im Zeugnis vermerkt.'):''}${line(false,'Die Eltern wurden über die Möglichkeit und Folgen eines Zeugnisvermerks informiert.')}${line(true,'Der Nachteilsausgleich wird in der Schülerakte dokumentiert.')}
+<h3>7. Überprüfung und Fortschreibung</h3><p>Die Wirksamkeit der Maßnahmen wird überprüft am: ${S.ueberpr?esc(S.ueberpr):'______________'}</p>${line(false,'Maßnahmen werden unverändert fortgeführt')}${line(false,'Maßnahmen werden angepasst')}${line(false,'Maßnahmen werden beendet')}
+<p>Ergebnis der Überprüfung / Anmerkungen:</p><div class="fbox"></div>
+<h3>8. Beteiligte und Unterschriften</h3><p>Die Maßnahmen wurden im Gespräch am ______________ besprochen und vereinbart. Die Eltern bzw. Erziehungsberechtigten haben der Vereinbarung zugestimmt und haben eine Ausfertigung erhalten.</p>
+<table class="ft sig"><tr><th>Funktion</th><th>Name</th><th>Datum, Unterschrift</th></tr>${['Eltern / Erziehungsberechtigte','Eltern / Erziehungsberechtigte','Klassenleitung','Fachlehrkraft','Schulleitung','Sonderpädagogische Lehrkraft / Sonstige','Kind (altersangemessen beteiligt)'].map(f=>`<tr><td>${f}</td><td></td><td></td></tr>`).join('')}</table>`;
+}
+function canGo(i){
+  if(i===0)return S.klasse&&S.spf&&(S.spf!=='ja'||S.zieldiff);
+  if(i===1)return Object.keys(S.bereiche).length&&S.dauer;
+  return true;
+}
+function render(){
+  $('steps').innerHTML=STEPS.map((t,i)=>`<button type="button" data-go="${i}" ${i===S.step?'aria-current="step"':''} class="${i<S.step?'done':''}"><b>${i+1}</b>${t}</button>`).join('');
+  $('view').innerHTML=V[S.step]()+`<div class="bar noprint">${S.step?'<button class="b sec" type="button" data-go="'+(S.step-1)+'">Zurück</button>':'<span></span>'}${S.step<5?`<button class="b" type="button" data-go="${S.step+1}" ${canGo(S.step)?'':'disabled'}>Weiter</button>`:'<button class="b sec" type="button" id="reset">Neu beginnen</button>'}</div>`;
+}
+function save(){try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.f){S[t.dataset.f]=t.value;if(t.dataset.f==='spf'&&t.value!=='ja')S.zieldiff=''}
+  else if(t.dataset.arr){const a=S[t.dataset.arr];const i=a.indexOf(t.value);t.checked?i<0&&a.push(t.value):i>=0&&a.splice(i,1);if(t.dataset.arr==='sit'&&!S.sit.includes('ka'))S.komp=[]}
+  else if('ber' in t.dataset){t.checked?S.bereiche[t.value]=S.bereiche[t.value]||'':delete S.bereiche[t.value]}
+  else if(t.dataset.nw)S.bereiche[t.dataset.nw]=t.value;
+  else if(t.dataset.barr)S.barr[t.dataset.barr]=+t.value;
+  save();
+  if(S.step===5){$('doc').innerHTML=docHTML();return}
+  if(t.dataset.arr==='sel'||t.dataset.arr==='ns')return;
+  const y=scrollY;render();scrollTo(0,y);
+});
+document.addEventListener('input',e=>{const t=e.target;if(S.step===5&&t.dataset.f){S[t.dataset.f]=t.value;$('doc').innerHTML=docHTML();save()}});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){const to=+g.dataset.go;if(to>S.step){for(let i=0;i<to;i++)if(!canGo(i)){S.step=i;render();return}}S.step=to;render();$('steps').scrollIntoView();save();return}
+  if(e.target.id==='reset'){S={...S,step:0,klasse:'',spf:'',zieldiff:'',bereiche:{},dauer:'',lrs3m:'',lrsf:'',barr:{},sit:[],komp:[],sel:[],ns:[],begr:null};render();save()}
+  if(e.target.id==='print'){try{window.print()}catch(err){}$('msg').textContent='Falls sich kein Druckfenster öffnet: In dieser Vorschau ist Drucken gesperrt. Auf der fertigen Schul-Webseite funktioniert es. Bis dahin bitte „Text kopieren“ nutzen.'}
+  if(e.target.id==='copy'){const txt=$('doc').innerText;navigator.clipboard.writeText(txt).then(()=>$('msg').textContent='Formulartext kopiert. Er kann in Word eingefügt werden.',()=>$('msg').textContent='Kopieren nicht möglich. Bitte den Text unten markieren und kopieren.')}
+});
+
+function start(d){
+  if(d&&d.step!==undefined)S={...S,...d};
+  fetch('massnahmen.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{M=parseCSV(t);render()}).catch(()=>{$('view').innerHTML='<div class="box stop"><p>Die Maßnahmentabelle (massnahmen.csv) konnte nicht geladen werden.</p></div>'});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

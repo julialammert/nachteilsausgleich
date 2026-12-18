@@ -1,0 +1,103 @@
+id;kategorie;massnahme;passt_bei;nicht_wenn_geprueft;nur_bei_bereich;hinweis;quelle;grenzfall;typisch_bei;formular
+Z1;Zeit;Zeitzugabe bei Klassenarbeiten, in der Regel bis 25 %, in Ausnahmen bis 50 %;tempo,lesen,schreiben,sehen,hoeren,koerper,konzentration;kopfrechnen;;Nicht, wenn das Tempo selbst Lernziel ist. Den Prozentsatz regelt NRW nicht. Ein ruhiger Rahmen muss gewährleistet sein.;NRW, BY, Schule;;lrs,adhs,autismus,dyspraxie,sehen,koerper;3.1a
+Z2;Zeit;Zusätzliche Pausen, Bewegungs- oder Entspannungspausen;konzentration,koerper,stress,unruhe;;;;NRW, ST, Schule;;adhs,autismus,chronisch;3.1b
+Z3;Zeit;Kurze Auszeit (Time-out) mit vereinbartem Signal;konzentration,stress,unruhe;;;;ST;;adhs,autismus,emsoz;3.1b
+Z4;Zeit;Arbeit in Etappen, auf mehrere Termine verteilt (z. B. ein bis zwei Aufgaben pro Tag);konzentration,koerper,stress;;;;ST, Schule, Infografik;;lrs,adhs,autismus;3.1c
+Z5;Zeit;Zeit sichtbar machen (Timer, Sanduhr);konzentration,struktur;;;;ST;;adhs,autismus;3.5c
+Z6;Zeit;Längere Vorbereitungszeit bei Vorträgen und mündlichen Leistungen;sprechen,stress,deutsch;;;;NRW, Infografik;;sprache,autismus;
+Z7;Zeit;Ersatztermin bei Ausfall oder Überlastung (alternatives Datum für die Klassenarbeit);koerper,stress;;;;Schule;;chronisch,akut,autismus;
+Z8;Zeit;Verlängerte Abgabefristen;tempo,konzentration,koerper,schreiben;;;;Infografik;;adhs,dyspraxie;
+Z9;Zeit;Leistungsüberprüfungen in den ersten Schulstunden, aber nicht direkt nach der Ankunft;konzentration,stress;;;;Infografik;;adhs;
+Z10;Zeit;Präventive Pausen auch außerhalb der Pausenzeiten, wahlweise im Ruheraum oder im Klassenraum;stress,konzentration,struktur;;;;Schule;;autismus,adhs;3.1b
+Z11;Zeit;Zeitorientierung geben: verbleibende Zeit mündlich, sichtbar oder mit Signal ansagen;tempo,konzentration,struktur;;;;Schule;;lrs,autismus,adhs;
+Z12;Zeit;Aufsatz in der nächsten Stunde noch einmal zum Überarbeiten austeilen;schreiben,tempo,konzentration;;;Wirkt wie eine Zeitzugabe.;Infografik;;lrs,adhs,dyspraxie;
+Z13;Zeit;Mehr Zeit für Zwischenschritte (z. B. Abschreiben, Heftführung);schreiben,tempo,koerper;;;;Formular;;lrs,dyspraxie,koerper;3.1d
+R1;Raum und Arbeitsplatz;Separater Raum mit Aufsicht;ablenkung,stress,struktur;;;;NRW;;adhs,autismus,emsoz;3.4d
+R2;Raum und Arbeitsplatz;Reizarmer Einzelplatz (z. B. zur Wand gedreht), Lernkabine oder Sichtschutz;ablenkung,konzentration;;;;ST, Infografik;;adhs,autismus,dyspraxie;3.5b
+R3;Raum und Arbeitsplatz;Sitzplatz nah an Tafel und Lehrkraft, mit Blickkontakt;sehen,hoeren,konzentration;;;;ST, BY;;sehen,hoeren,adhs;3.5a
+R4;Raum und Arbeitsplatz;Blendfreier, gut beleuchteter Platz;sehen;;;;NRW, BY, Infografik;;sehen;
+R5;Raum und Arbeitsplatz;Schallschutzkopfhörer oder Gehörschutz;ablenkung,stress;hoerverstehen;;Nicht bei Hörverstehensaufgaben.;NRW, Infografik;;adhs,autismus,dyspraxie;3.3f
+R6;Raum und Arbeitsplatz;Raum mit wenig Nachhall;hoeren;;;;BY;;hoeren;
+R7;Raum und Arbeitsplatz;Rückzugsort, der jederzeit erreichbar ist;stress,struktur;;;;ST, Infografik;;autismus,emsoz,adhs;3.5e
+R8;Raum und Arbeitsplatz;Angepasstes Mobiliar, höhenverstellbarer Tisch, rutschfeste Unterlage;koerper,sehen;;;;ST, BY;;koerper,sehen;
+R9;Raum und Arbeitsplatz;Fester, dauerhafter Sitzplatz, keine Umräumung, möglichst keine Raumwechsel;struktur,sehen,koerper;;;;ST, Schule;;autismus,sehen,koerper;3.5a
+R10;Raum und Arbeitsplatz;Schreiben in Einzel- oder Kleingruppensituation;ablenkung,stress,struktur;;;;ST, Schule;;lrs,adhs,autismus;3.4d
+R11;Raum und Arbeitsplatz;Strukturierter Arbeitsplatz mit Markierungen, Ablagen und festen Plätzen für Material;struktur,unruhe;;;;Schule, Infografik;;autismus,dyspraxie,adhs;3.5b
+R12;Raum und Arbeitsplatz;Bewegung am Platz ermöglichen: Wackelkissen, Stehplatz, wechselnde Arbeitsplätze;unruhe,konzentration;;;;Infografik;;adhs;3.5e
+R13;Raum und Arbeitsplatz;Alternative zu grellem Deckenlicht;sehen,stress;;;;Infografik;;autismus,sehen;3.5b
+H1;Hilfsmittel;Laptop oder Tablet als Schreibhilfe, Rechtschreibkorrektur aus, ohne Internet;schreiben,koerper;handschrift;;Nicht, wenn die Handschrift geprüft wird.;NRW, BY, Schule;;lrs,koerper,dyspraxie;3.3d
+H2;Hilfsmittel;Spracheingabe, Diktierfunktion oder Diktiergerät;schreiben,koerper;handschrift,rechtschreiben,texte;;Nicht, wenn Schreiben oder Rechtschreiben geprüft wird.;ST, BY, Schule;;koerper,dyspraxie,lrs;3.3d
+H3;Hilfsmittel;Vorlesefunktion am Gerät, digitale Texte zum Vorlesen;lesen,sehen;lesen;;Nicht, wenn Lesen geprüft wird.;ST, Schule;;lrs,sehen;3.3d
+H4;Hilfsmittel;Lupe, Bildschirmlesegerät, Tafelkamera, Braillezeile;sehen;;;;NRW, ST, BY;;sehen;3.3e
+H5;Hilfsmittel;FM-Anlage (Mikrofon bei der Lehrkraft, Empfänger beim Kind);hoeren;;;;ST, BY, Infografik;;hoeren;3.3e
+H6;Hilfsmittel;Spezielle Stifte, Griffhilfen, Schreibmaterial mit Halterungen;koerper,schreiben;;;;ST, BY, Infografik;;koerper,dyspraxie;3.3c
+H7;Hilfsmittel;Wörterbuch (digital oder analog), bei Zuwanderung zweisprachig;deutsch,lesen;rechtschreiben,wortschatz;;Nicht, wenn Rechtschreibung oder Wortschatz geprüft wird.;ST, Infografik;;zuwanderung,lrs;3.3a
+H8;Hilfsmittel;Kopie oder Foto des Tafelbilds statt Abschreiben;schreiben,sehen,koerper,tempo;;;;ST, BY, Schule;;lrs,koerper,dyspraxie,autismus;3.2e
+H9;Hilfsmittel;Unterstützte Kommunikation, z. B. Sprachausgabegerät;sprechen;;;;BY;;sprache;
+H10;Hilfsmittel;Anschauungsmittel: Stellenwerttafel, Zehnermaterial, Einmaleins-Tabelle;rechnen;rechnen,kopfrechnen;;Nur, wenn genau diese Kompetenz nicht geprüft wird. Sonst in NRW kein Nachteilsausgleich.;ST, Infografik;;rechen;3.3b
+H11;Hilfsmittel;Regulierungshilfen: Fidget Toys, Kaukette, Kaugummi;unruhe,konzentration,stress;;;;Infografik;;adhs,autismus;
+H12;Hilfsmittel;Lesefenster, Farbschablonen oder Leselineal;lesen;;;;Infografik;;lrs,dyspraxie;3.3a
+H13;Hilfsmittel;Individuelle Wörterliste oder Wörterbuch mit Register;schreiben,lesen,deutsch;rechtschreiben;;Nicht, wenn Rechtschreibung geprüft wird.;Schule;;lrs;3.3a
+H14;Hilfsmittel;Rechtschreibkorrektur am Laptop oder Tablet erlauben;schreiben;rechtschreiben;;Nicht, wenn Rechtschreibung geprüft wird.;Infografik;;lrs;3.3d
+H15;Hilfsmittel;Farbige Hilfslinien, angepasste Lineatur oder Kästchengröße;schreiben,koerper,sehen;;;;Schule, Infografik;;lrs,dyspraxie;3.2f
+H16;Hilfsmittel;Angepasste Sportgeräte, z. B. Softbälle oder Luftballonbälle;koerper,stress;;;;Infografik;;dyspraxie,koerper;
+H17;Hilfsmittel;Material in digitaler Form;lesen,sehen,schreiben,koerper;;;;Formular;;sehen,lrs,koerper;3.2g
+A1;Aufgabenform und Material;Aufgaben vorlesen;lesen,sehen,deutsch;lesen;;Nicht, wenn Lesen geprüft wird.;ST, Schule;;lrs,sehen,zuwanderung;3.2b
+A2;Aufgabenform und Material;Vergrößerte, kontrastreiche Blätter, größere Schrift, Zeilenabstand 1,5;sehen,lesen;;;;ST, BY, Schule;;sehen,lrs;3.2a
+A3;Aufgabenform und Material;Übersichtliche Blätter: wenige Aufgaben pro Seite, Nummerierung, Absätze mit Überschriften;konzentration,struktur,lesen;;;;ST, Schule;;adhs,autismus,lrs;3.2d
+A4;Aufgabenform und Material;Eindeutige Sprache: keine Ironie, keine Metaphern, verschachtelte Sätze auflösen;struktur,hoeren,deutsch,sprechen;lesen;;Nicht, wenn Textverständnis geprüft wird.;ST, BY, Schule;;autismus,hoeren,sprache,zuwanderung;
+A5;Aufgabenform und Material;Lesehilfen: Silbenbögen, Zeilennummern, wichtige Wortbausteine hervorheben;lesen;lesen;;Nicht, wenn Lesen geprüft wird.;ST, Schule;;lrs;3.2c
+A6;Aufgabenform und Material;Mündliche statt schriftliche Leistung, z. B. als Tonaufnahme;schreiben,koerper;handschrift,rechtschreiben,texte;;Der Kern der Leistung muss erhalten bleiben.;ST, BY, Schule;;lrs,koerper,dyspraxie;3.4a
+A7;Aufgabenform und Material;Schriftliche statt mündliche Leistung, z. B. bei Mutismus oder Stottern;sprechen,stress;sprechen;;Nicht, wenn Sprechen geprüft wird.;ST, BY, Schule, Infografik;;sprache,emsoz,autismus;3.4b
+A8;Aufgabenform und Material;Vortrag im Sitzen, vor kleiner Gruppe oder einzeln mit vertrauter Lehrkraft;sprechen,stress;;;;BY, Schule;;sprache,emsoz,autismus;
+A9;Aufgabenform und Material;Hörtexte mehrfach abspielen, Text zum Mitlesen;hoeren;hoerverstehen;;Nicht, wenn Hörverstehen geprüft wird.;ST, BY;;hoeren;
+A10;Aufgabenform und Material;Modifizierte Aufgaben;sehen,hoeren,struktur;;sehen,hoeren,autismus;In NRW ausdrücklich nur bei Sehen, Hören und Autismus.;NRW, Schule;;sehen,hoeren,autismus;
+A11;Aufgabenform und Material;Ablauf vorher ankündigen, Veränderungen rechtzeitig mitteilen;struktur,stress;;;;ST, Schule;;autismus,adhs;3.5c
+A12;Aufgabenform und Material;Visualisierung: Piktogramme, wiederkehrende Symbole, Schrittfolge, Plan zum Abhaken;konzentration,struktur,hoeren,sprechen;;;;ST, Schule, Infografik;;autismus,adhs,dyspraxie;3.5c
+A13;Aufgabenform und Material;Einzeldiktat oder langsameres Diktiertempo;hoeren,schreiben;;;;ST, Schule;;lrs,hoeren;
+A14;Aufgabenform und Material;Andere Aufgabe statt Rechtschreibarbeit;schreiben,lesen;;lrs;Einzelfall, Entscheidung der Deutschlehrkraft (LRS-Erlass).;NRW;;lrs;
+A15;Aufgabenform und Material;Schriftliche statt Kopfrechenaufgaben;rechnen;kopfrechnen;;Nicht, wenn Kopfrechnen Lernziel ist.;ST;;rechen;
+A16;Aufgabenform und Material;Individuelle Rechenwege akzeptieren, wenn das Ergebnis stimmt;struktur,rechnen;;;Nicht, wenn ein bestimmtes Rechenverfahren Lernziel ist.;ST, Schule;;autismus,rechen;
+A17;Aufgabenform und Material;Sport: Einzel- statt Mannschaftssport, angepasste Regeln, Ersatzleistung;koerper,struktur;;;;ST, BY, Schule;;koerper,autismus,dyspraxie;
+A18;Aufgabenform und Material;Mehrschrittige Aufgaben nacheinander austeilen, Bearbeitungsfeld direkt unter jedem Teil;konzentration,struktur;;;;Infografik;;adhs,dyspraxie,autismus;3.1c
+A19;Aufgabenform und Material;Operatoren und Signalwörter fett, größer und mit Symbol kennzeichnen;lesen,struktur,konzentration;;;;Schule, Infografik;;autismus,adhs,lrs;3.2c
+A20;Aufgabenform und Material;Inhalte auf mehrere Seiten verteilen, Einzelaufgaben auf Extrablätter;konzentration,struktur,lesen;;;;Schule;;autismus,lrs,adhs;3.2d
+A21;Aufgabenform und Material;Gezielte Fragen und eindeutige Begriffe in der Aufgabenstellung ergänzen;struktur,deutsch;lesen;;Nicht, wenn Textverständnis geprüft wird.;Schule;;autismus;3.2c
+A22;Aufgabenform und Material;Texte in einfacher Sprache, soweit mit der fachlichen Kompetenzerwartung vereinbar;lesen,deutsch,struktur;lesen;;Nicht, wenn Lesen geprüft wird.;Schule;;autismus,zuwanderung,lrs;
+A23;Aufgabenform und Material;Textaufgaben in Mathematik kurz und konkret fassen;lesen,struktur,deutsch;lesen;;Nicht, wenn Textverständnis geprüft wird.;Schule;;autismus,lrs,rechen;
+A24;Aufgabenform und Material;Wechsel der Rechenart ankündigen und deutlich markieren;struktur,konzentration;;;;Schule;;autismus,adhs,rechen;
+A25;Aufgabenform und Material;Hilfe bei der Wahl der Reihenfolge der Aufgaben;struktur,konzentration;;;;Schule;;autismus,lrs,adhs;
+A26;Aufgabenform und Material;Lesefreundliche Schriftart, z. B. OpenDyslexic;lesen;;;;Infografik;;lrs;3.2a
+A27;Aufgabenform und Material;Mehr Platz für eigene Antworten;schreiben,koerper;;;;Schule;;lrs,dyspraxie;
+A28;Aufgabenform und Material;Antworten in Wortgruppen statt ganzen Sätzen;schreiben,tempo;texte;;Nicht, wenn Texte schreiben geprüft wird.;Schule;;lrs;
+A29;Aufgabenform und Material;Nicht bewertete Schreibarbeit reduzieren (z. B. Wiederholungen mit Anführungszeichen);schreiben,tempo,koerper;;;;Schule;;lrs,dyspraxie;
+A30;Aufgabenform und Material;Aufgaben schriftlich vorlegen statt diktieren oder von der Tafel abschreiben lassen;hoeren,schreiben,tempo;rechtschreiben;;Nicht bei Diktaten.;Schule;;lrs,hoeren;3.2e
+A31;Aufgabenform und Material;Schwer lesbare Antworten direkt danach vorlesen lassen, die Lehrkraft notiert den Inhalt;schreiben,koerper;handschrift,rechtschreiben;;Nicht, wenn Handschrift oder Rechtschreibung geprüft wird.;Schule;;lrs,dyspraxie;
+A32;Aufgabenform und Material;Aufgabenstellung als Audio oder QR-Code zum Anhören;lesen,sehen,deutsch;lesen;;Nicht, wenn Lesen geprüft wird.;Infografik;;lrs,zuwanderung;3.2b
+A33;Aufgabenform und Material;Einzelarbeit statt Gruppenarbeit zulassen;stress,struktur,ablenkung;;;;Schule, Infografik;;autismus,emsoz;
+A34;Aufgabenform und Material;Vortrag oder Gedicht als Video- oder Tonaufnahme statt vor der Klasse;sprechen,stress;;;;Schule, Infografik;;autismus,emsoz,sprache;
+A35;Aufgabenform und Material;Referat halten statt langen Text verfassen;schreiben,koerper;texte;;Nicht, wenn Texte schreiben geprüft wird.;Infografik;;lrs,dyspraxie;
+A36;Aufgabenform und Material;Praktische Arbeit als Leistungsnachweis;schreiben,sprechen,stress;texte,sprechen;;Der Kern der Leistung muss erhalten bleiben.;Infografik;;dyspraxie,lrs,sprache;
+A37;Aufgabenform und Material;Sport: Stationstraining oder zugeschnittene Rolle bei Gruppenspielen, z. B. Aufwärmspiel leiten;koerper,struktur,stress;;;;Infografik;;dyspraxie,autismus;
+A38;Aufgabenform und Material;Sachbezogene Texte statt bildhafter Erzähltexte bevorzugen;struktur;lesen;;Soweit der Lehrplan es zulässt.;Schule;;autismus;
+A39;Aufgabenform und Material;Ankündigung von Lernkontrollen mit angepasstem zeitlichem Vorlauf;struktur,stress;;;;Formular;;autismus,emsoz,adhs;3.4e
+A40;Aufgabenform und Material;Nachfragen und Rückversicherung während der Arbeit ausdrücklich erlaubt;struktur,stress,hoeren,deutsch;;;Keine inhaltlichen Hilfen zur Lösung.;Formular;;autismus,hoeren,zuwanderung,adhs;3.4c
+P1;Personelle Unterstützung;Schulbegleitung (Integrationshilfe) während der Leistung;struktur,konzentration,koerper,unruhe;;;Die Begleitung gibt keine inhaltlichen Hilfen.;NRW, Schule, Infografik;;autismus,adhs,koerper;
+P2;Personelle Unterstützung;Assistenz für Handgriffe, z. B. Umblättern, Material holen;koerper,sehen;;;;BY;;koerper,sehen;
+P3;Personelle Unterstützung;Schreibkraft, die nach Diktat des Kindes schreibt;koerper;handschrift,rechtschreiben,texte;;Nicht, wenn Schreiben geprüft wird.;BY;;koerper;
+P4;Personelle Unterstützung;Gebärdensprachdolmetscher oder Kommunikationsassistenz;hoeren;;;;ST;;hoeren;
+P5;Personelle Unterstützung;Vertraute Lehrkraft als Aufsicht;stress,struktur;;;;BY;;autismus,emsoz;3.5d
+P6;Personelle Unterstützung;Lernpate in der Klasse;hoeren,struktur;;;;ST;;hoeren;3.5d
+P7;Personelle Unterstützung;Anweisungen individuell wiederholen und erklären;hoeren,konzentration,deutsch;;;Keine inhaltlichen Hilfen zur Lösung.;BY;;adhs,hoeren,zuwanderung;3.2b
+P8;Personelle Unterstützung;Unterstützung bei Wegen im Gebäude, in der Pausenaufsicht und im Sportunterricht;koerper,sehen,struktur;;;;Formular;;koerper,sehen,autismus;3.5f
+U1;Unterstützung im Unterricht;Feste Rituale und Routinen (Tagesbeginn, Übergänge, Arbeitsbeginn);struktur,konzentration,unruhe;;;;Infografik;;adhs,autismus;3.5c
+U2;Unterstützung im Unterricht;Tages- und Stundenablauf sichtbar machen, feste Tafelbildstruktur, Signalkarten;struktur,hoeren;;;;Schule, Infografik;;autismus,adhs;3.5c
+U3;Unterstützung im Unterricht;Orientierungshilfen im Schulgebäude (Wegweiser, Symbole);struktur;;;;Schule;;autismus;3.5f
+U4;Unterstützung im Unterricht;Kapuze oder Mütze in Konzentrationsphasen erlauben;ablenkung,stress;;;;Infografik;;adhs,autismus,dyspraxie;
+U5;Unterstützung im Unterricht;Essen und Trinken im Unterricht erlauben;koerper,konzentration;;;;Infografik;;chronisch,adhs;
+U6;Unterstützung im Unterricht;Anpassung der Hausaufgaben (Umfang, Form, Dauer);schreiben,tempo,konzentration,koerper;;;;Formular;;lrs,adhs,dyspraxie;3.5g
+G1;Grenzfall;Weniger Aufgaben bei gleichem Anforderungsniveau;tempo,konzentration,koerper,schreiben;;;Im Schulkonzept LRS vorgesehen. Kann aber als Absenkung der Anforderungen gelten und ist in NRW nicht ausdrücklich genannt.;ST, Schule, Infografik;ja;lrs;
+G2;Grenzfall;Größere Toleranz bei Schriftbild, Geometrie, Tabellen und Zeichnungen;koerper,schreiben;;;Im Schulkonzept Autismus vorgesehen. Grenze zum Notenschutz.;ST, BY, Schule;ja;autismus,dyspraxie,koerper;
+G3;Grenzfall;Individuelle Gewichtung mündlicher und schriftlicher Leistungen;sprechen,schreiben;;;Im Schulkonzept Autismus vorgesehen. Grenze zum Notenschutz.;BY, Schule;ja;autismus;3.4f
+G5;Grenzfall;Taschenrechner;rechnen;rechnen,kopfrechnen;;Ersetzt die Rechenleistung. Wenn Rechnen geprüft wird, kein Nachteilsausgleich.;ST;ja;rechen;
+G6;Grenzfall;Grafisch vorstrukturierte Rechenwege und Strukturierungshilfen bei Textaufgaben;rechnen,struktur;;;In Mathematik heikel, weil die Rechenleistung selbst geprüft wird.;Infografik;ja;rechen;
